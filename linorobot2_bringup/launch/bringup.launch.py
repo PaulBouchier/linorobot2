@@ -16,7 +16,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch_ros.actions import Node
+from launch_ros.actions import Node, LifecycleNode
 from launch_ros.substitutions import FindPackageShare
 from launch.conditions import IfCondition, UnlessCondition
 
@@ -116,11 +116,13 @@ def generate_launch_description():
             ]
         ),
 
-        Node(
+        LifecycleNode(
             package='robot_localization',
             executable='ekf_node',
             name='ekf_filter_node',
+            namespace='',
             output='screen',
+            autostart=True,
             parameters=[
                 ekf_config_path
             ],
