@@ -1,0 +1,21 @@
+# mowberry Nav2 overrides, merged on top of ../common.yaml and
+# ../distro/<release>.yaml when LINOROBOT2_BASE=mowberry.
+# Only parameters that differ from common.yaml are listed.
+#
+# Footprint of the base box in base_link, from mowberry_properties.urdf.xacro:
+# base_length 0.69, base_width 0.645, base_offset_x = 0.69/2 - 0.07 = 0.275,
+# so x runs from -0.07 (rear overhang) to 0.62 and y from -0.3225 to 0.3225.
+# base_link is on the drive axle, near the back, so a polygon fits much better
+# than a robot_radius (which would need about 0.7 m to cover the front corners).
+# A footprint overrides robot_radius. collision_monitor, the docking server and
+# the smoother take the shape from the costmaps' published footprint.
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      footprint: "[[0.62, 0.3225], [0.62, -0.3225], [-0.07, -0.3225], [-0.07, 0.3225]]"
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      footprint: "[[0.62, 0.3225], [0.62, -0.3225], [-0.07, -0.3225], [-0.07, 0.3225]]"
